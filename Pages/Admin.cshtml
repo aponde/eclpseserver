@@ -1,0 +1,146 @@
+﻿@page
+@model Main.Pages.AdminModel
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            background: #0f1117;
+            color: #e6e6e6;
+            font-family: Arial;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #4da3ff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #222;
+            text-align: left;
+        }
+
+        th {
+            background: #1a1d25;
+        }
+
+        tr:hover {
+            background: #1a1d25;
+        }
+
+        button {
+            padding: 6px 12px;
+            border: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+
+        .approve { background: #28a745; color: white; }
+        .reject  { background: #dc3545; color: white; }
+        .copy    { background: #007bff; color: white; }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+    </style>
+
+    <script>
+        function copyCode(code) {
+            navigator.clipboard.writeText(code);
+            alert("Copied: " + code);
+        }
+
+        // 🔄 Auto refresh every 5 sec
+        setInterval(() => {
+            location.reload();
+        }, 5000);
+    </script>
+</head>
+
+<body>
+
+<div class="topbar">
+    <h1>ADMIN DASHBOARD</h1>
+    <button onclick="location.reload()">🔄 Refresh</button>
+</div>
+
+<hr />
+
+<h2>🟡 Pending Requests</h2>
+
+<table>
+<tr>
+    <th>ID</th>
+    <th>Credits</th>
+    <th>Time</th>
+    <th>Action</th>
+</tr>
+
+@foreach (var req in Model.Requests.Where(r => !r.Approved))
+{
+<tr>
+    <td>@req.Id</td>
+    <td>@req.Credits</td>
+    <td>@req.Time.ToLocalTime()</td>
+    <td>
+        <form method="post" style="display:inline;">
+            <button class="approve" type="submit"
+                    asp-page-handler="Approve"
+                    asp-route-id="@req.Id">
+                ✅ Approve
+            </button>
+        </form>
+
+        <form method="post" style="display:inline;">
+            <button class="reject" type="submit"
+                    asp-page-handler="Reject"
+                    asp-route-id="@req.Id">
+                ❌ Reject
+            </button>
+        </form>
+    </td>
+</tr>
+}
+</table>
+
+<hr />
+
+<h2>🟢 Active Codes</h2>
+
+<table>
+<tr>
+    <th>Code</th>
+    <th>Credits</th>
+    <th>Expiry</th>
+    <th>Copy</th>
+</tr>
+
+@foreach (var code in Model.Codes)
+{
+<tr>
+    <td><b>@code.Code</b></td>
+    <td>@code.Credits</td>
+    <td>@code.Expiry.ToLocalTime()</td>
+    <td>
+        <button class="copy" onclick="copyCode('@code.Code')">
+            📋 Copy
+        </button>
+    </td>
+</tr>
+}
+</table>
+
+</body>
+</html>

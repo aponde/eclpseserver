@@ -1,0 +1,11 @@
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Main.exe
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\appsettings.Development.json
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\appsettings.json
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Main.dll
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Main.deps.json
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Main.runtimeconfig.json
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Main.pdb
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Microsoft.OpenApi.dll
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Swashbuckle.AspNetCore.Swagger.dll
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Swashbuckle.AspNetCore.SwaggerGen.dll
+C:\Users\USER\source\repos\Main\bin\Release\net8.0\publish\Swashbuckle.AspNetCore.SwaggerUI.dll
